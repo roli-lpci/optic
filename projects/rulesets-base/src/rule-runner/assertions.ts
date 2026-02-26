@@ -5,7 +5,6 @@ import {
   Severity,
   UserError,
 } from '@useoptic/openapi-utilities';
-import pick from 'lodash.pick';
 import { RuleError } from '../errors';
 import {
   RegisterAssertion,
@@ -48,6 +47,11 @@ export type AssertionResult =
       received?: string;
       expected?: string;
     };
+
+const pick = <T extends object>(obj: T, ...keys: (keyof T)[]): Partial<T> =>
+  Object.fromEntries(
+    keys.filter((k) => k in obj).map((k) => [k, obj[k]])
+  ) as Partial<T>;
 
 const sanitizeFact = (fact: IFact): IFact =>
   pick(fact, 'value', 'location') as IFact;
